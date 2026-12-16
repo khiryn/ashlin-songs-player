@@ -1,6 +1,4 @@
-# Audio files - stored in AWS S3, not needed in GitHub
-audio/
-*.mp3
+# Raw video/uncompressed audio files - keep large source media out of GitHub
 *.wav
 *.mov
 *.mp4

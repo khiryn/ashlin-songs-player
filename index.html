@@ -3,133 +3,322 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ashlin Songs — Web Music Player</title>
+  <title>Ashlin Songs — Official Music &amp; Sessions</title>
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="player-container">
-    <!-- Header -->
-    <header class="app-header">
-      <div class="brand">
-        <span class="brand-icon">🎵</span>
+  <!-- Ambient Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">♪</span>
         <div class="brand-text">
-          <h1>Ashlin Songs</h1>
-          <span class="brand-sub">Cloud Music Streamer</span>
+          <span class="brand-name">Ashlin</span>
+          <span class="brand-sub">Original Sessions</span>
         </div>
-      </div>
-      <div class="source-toggle">
-        <span class="source-label">Stream Source:</span>
-        <button id="btn-source-cloud" class="toggle-btn" title="Stream directly from Amazon S3">
-          ☁️ AWS S3
-        </button>
-        <button id="btn-source-local" class="toggle-btn active" title="Play from local files (Permanent)">
-          💻 Local
-        </button>
-      </div>
-    </header>
+      </a>
 
-    <!-- Main Player Card -->
-    <main class="player-card">
-      <div class="album-art-wrapper">
-        <div class="vinyl-disc" id="vinyl-disc">
-          <div class="disc-grooves"></div>
-          <div class="disc-label">
-            <span class="disc-note">♪</span>
+      <nav class="site-nav" id="site-nav" aria-label="Primary Navigation">
+        <a href="#top" class="nav-link">Home</a>
+        <a href="#tracks" class="nav-link">Discography</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#sessions" class="nav-link">Sessions</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="source-toggle" role="group" aria-label="Audio Stream Source">
+          <button id="btn-source-cloud" class="toggle-btn" title="Stream from Amazon S3">
+            AWS S3
+          </button>
+          <button id="btn-source-local" class="toggle-btn active" title="Play from local audio files">
+            Local
+          </button>
+        </div>
+        <button class="btn-menu-toggle" id="btn-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Original Recordings &bull; Private Collection</span>
+          <h1 class="hero-title">
+            Raw melodies, intimate vocals, and late-night sessions.
+          </h1>
+          <p class="hero-lead">
+            Welcome to Ashlin’s listening space — a curated home for three original recordings,
+            captured in the moment and mastered for warm, distraction-free playback.
+          </p>
+
+          <div class="hero-cta-row">
+            <button class="btn-primary" id="btn-hero-play">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <span id="hero-play-label">Listen Now</span>
+            </button>
+            <a href="#tracks" class="btn-secondary">Explore Tracks</a>
           </div>
+
+          <dl class="hero-stats">
+            <div class="stat-item">
+              <dt>Tracks</dt>
+              <dd>3 Originals</dd>
+            </div>
+            <div class="stat-item">
+              <dt>Runtime</dt>
+              <dd>6 min 35 sec</dd>
+            </div>
+            <div class="stat-item">
+              <dt>Audio</dt>
+              <dd>MP3 VBR Stereo</dd>
+            </div>
+          </dl>
         </div>
-        <div class="album-art" id="album-art">
-          <div class="art-gradient"></div>
-          <div class="art-content">
-            <span class="art-icon">🎙️</span>
-            <span class="art-title" id="art-track-title">Bottom Of The Ocean</span>
-            <span class="art-artist">Ashlin</span>
-          </div>
-          <!-- Equalizer Animation Bars -->
-          <div class="visualizer" id="visualizer">
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
-          </div>
+
+        <!-- Featured Release Spotlight -->
+        <div class="hero-spotlight">
+          <article class="spotlight-card" id="spotlight-card">
+            <div class="spotlight-top">
+              <span class="spotlight-label">Featured Track</span>
+              <span class="spotlight-status" id="spotlight-status">Ready to Play</span>
+            </div>
+
+            <div class="album-art-wrapper">
+              <div class="vinyl-disc" id="vinyl-disc" aria-hidden="true">
+                <div class="disc-grooves"></div>
+                <div class="disc-label">
+                  <span class="disc-note">♪</span>
+                </div>
+              </div>
+              <div class="album-art" id="album-art">
+                <div class="art-gradient"></div>
+                <div class="art-content">
+                  <span class="art-icon" id="art-icon">🌊</span>
+                  <span class="art-title" id="art-track-title">Bottom Of The Ocean</span>
+                  <span class="art-artist">Ashlin</span>
+                </div>
+                <div class="visualizer" id="visualizer" aria-hidden="true">
+                  <span class="bar"></span>
+                  <span class="bar"></span>
+                  <span class="bar"></span>
+                  <span class="bar"></span>
+                  <span class="bar"></span>
+                  <span class="bar"></span>
+                  <span class="bar"></span>
+                  <span class="bar"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="spotlight-info">
+              <h2 id="hero-track-title">Bottom Of The Ocean</h2>
+              <p id="hero-track-desc">Atmospheric opener with gentle pacing and submerged, reflective tone.</p>
+              <div class="spotlight-actions">
+                <button class="spotlight-play-btn" id="hero-card-play">
+                  <span id="hero-card-play-text">Play Track</span>
+                </button>
+                <span class="spotlight-duration" id="hero-track-duration">1:15</span>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
-
-      <!-- Track Information -->
-      <div class="track-info">
-        <h2 id="track-title">Bottom Of The Ocean</h2>
-        <p id="track-artist">Ashlin</p>
-        <span class="badge" id="source-badge">AWS S3 Cloud</span>
-      </div>
-
-      <!-- Scrubber / Progress Bar -->
-      <div class="progress-section">
-        <div class="progress-bar-container" id="progress-container">
-          <div class="progress-bar-buffered" id="progress-buffered"></div>
-          <div class="progress-bar-current" id="progress-current"></div>
-          <div class="progress-thumb" id="progress-thumb"></div>
-        </div>
-        <div class="time-display">
-          <span id="current-time">0:00</span>
-          <span id="duration-time">1:15</span>
-        </div>
-      </div>
-
-      <!-- Primary Controls -->
-      <div class="controls-main">
-        <button class="ctrl-btn secondary" id="btn-shuffle" title="Shuffle">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
-        </button>
-        <button class="ctrl-btn secondary" id="btn-prev" title="Previous Track">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
-        </button>
-        <button class="ctrl-btn primary" id="btn-play-pause" title="Play / Pause">
-          <svg class="icon-play" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-          <svg class="icon-pause" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-        </button>
-        <button class="ctrl-btn secondary" id="btn-next" title="Next Track">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-        </button>
-        <button class="ctrl-btn secondary" id="btn-repeat" title="Repeat Track">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-        </button>
-      </div>
-
-      <!-- Volume Slider -->
-      <div class="volume-container">
-        <button class="vol-btn" id="btn-mute" title="Mute / Unmute">
-          <svg class="icon-vol-high" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
-          <svg class="icon-vol-muted" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
-        </button>
-        <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.8" title="Volume">
-      </div>
-    </main>
-
-    <!-- Playlist Section -->
-    <section class="playlist-section">
-      <div class="playlist-header">
-        <h3>Playlist</h3>
-        <span class="track-count" id="track-count">3 tracks</span>
-      </div>
-      <ul class="playlist" id="playlist-container">
-        <!-- Rendered by JS -->
-      </ul>
     </section>
 
-    <!-- Cloud Info Banner -->
-    <footer class="cloud-footer">
-      <div class="cloud-info">
-        <span class="cloud-dot"></span>
-        <span>Hosted on <strong>AWS S3</strong> (<code>s3://ashlin-songs-bucket/audio/</code>) &bull; Region: <code>us-east-2</code></span>
+    <!-- Discography / Tracks Section -->
+    <section class="section tracks-section" id="tracks">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Discography</span>
+            <h2 class="section-title">The Collection</h2>
+          </div>
+          <div class="section-meta">
+            <span class="track-count" id="track-count">3 tracks</span>
+            <button class="btn-outline" id="btn-play-all">Play All</button>
+          </div>
+        </div>
+
+        <div class="tracks-grid" id="playlist-container" role="list">
+          <!-- Track cards rendered by JS -->
+        </div>
       </div>
-    </footer>
-  </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <span class="section-eyebrow">About the Music</span>
+          <h2 class="section-title">From voice memos to a dedicated listening room.</h2>
+          <p>
+            Every song in this collection started as a candid live take—unhurried, honest, and centered
+            around vocal expression. Rather than leaving those recordings buried in camera rolls, this site
+            gives each song its own space to breathe and be heard in full clarity.
+          </p>
+          <p>
+            Use the persistent player bar at the bottom of the screen to move freely across the page while
+            listening, or use your keyboard (<code>Space</code> to play/pause, <code>&larr;</code> / <code>&rarr;</code> to seek,
+            <code>&uarr;</code> / <code>&darr;</code> for volume).
+          </p>
+        </div>
+
+        <div class="about-highlights">
+          <div class="highlight-card">
+            <span class="highlight-num">01</span>
+            <h3>Pure Vocal Focus</h3>
+            <p>Cleanly extracted from original recordings at high-quality variable bitrate stereo MP3.</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">02</span>
+            <h3>Seamless Playback</h3>
+            <p>Continuous listening dock follows you as you explore track notes and session details.</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">03</span>
+            <h3>Dual Source Ready</h3>
+            <p>Switch cleanly between permanent local audio and private Amazon S3 cloud streaming.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sessions & Architecture Section -->
+    <section class="section sessions-section" id="sessions">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Behind the Sessions</span>
+            <h2 class="section-title">How It’s Built &amp; Streamed</h2>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-badge">Step 1 &bull; Media Prep</div>
+            <h3>FFmpeg Audio Extraction</h3>
+            <p>
+              Original iPhone <code>.mov</code> captures were converted using <code>libmp3lame</code> at
+              <code>-q:a 2</code> (~190 kbps VBR), keeping crisp audio detail while trimming file size by over 80%.
+            </p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-badge">Step 2 &bull; Cloud Storage</div>
+            <h3>Private Amazon S3</h3>
+            <p>
+              Audio assets live in a private S3 bucket (<code>ashlin-songs-bucket</code> in <code>us-east-2</code>)
+              with temporary SigV4 presigned URLs and automatic local fallback.
+            </p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-badge">Step 3 &bull; Web Experience</div>
+            <h3>HTML5 Audio Engine</h3>
+            <p>
+              Powered by native browser audio APIs with buffered progress tracking, shuffle/repeat modes,
+              and full keyboard navigation.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Ashlin Songs</strong>
+        <p>Original recordings &amp; personal listening website.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#top">Home</a>
+        <a href="#tracks">Discography</a>
+        <a href="#about">About</a>
+        <a href="#sessions">Sessions</a>
+      </div>
+
+      <div class="cloud-info">
+        <span class="cloud-dot" id="cloud-dot"></span>
+        <span id="footer-source-status">Playing from <strong>Local Audio</strong> &bull; S3 Bucket: <code>ashlin-songs-bucket</code> (<code>us-east-2</code>)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Persistent Bottom Audio Dock -->
+  <aside class="player-dock" id="player-dock" aria-label="Audio Player Controls">
+    <div class="container dock-inner">
+      <!-- Track Info -->
+      <div class="dock-track">
+        <div class="mini-art" id="mini-art">
+          <span id="mini-art-icon">🌊</span>
+        </div>
+        <div class="track-meta">
+          <h3 id="track-title">Bottom Of The Ocean</h3>
+          <div class="track-subrow">
+            <span id="track-artist">Ashlin</span>
+            <span class="badge" id="source-badge">Local Audio</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Playback & Scrubber -->
+      <div class="dock-center">
+        <div class="controls-main">
+          <button class="ctrl-btn secondary" id="btn-shuffle" title="Shuffle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          </button>
+          <button class="ctrl-btn secondary" id="btn-prev" title="Previous Track">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+          </button>
+          <button class="ctrl-btn primary" id="btn-play-pause" title="Play / Pause">
+            <svg class="icon-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="icon-pause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          </button>
+          <button class="ctrl-btn secondary" id="btn-next" title="Next Track">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+          </button>
+          <button class="ctrl-btn secondary" id="btn-repeat" title="Repeat Track">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          </button>
+        </div>
+
+        <div class="progress-section">
+          <span id="current-time" class="time-label">0:00</span>
+          <div class="progress-bar-container" id="progress-container" role="slider" aria-label="Seek track position" tabindex="0">
+            <div class="progress-bar-buffered" id="progress-buffered"></div>
+            <div class="progress-bar-current" id="progress-current"></div>
+            <div class="progress-thumb" id="progress-thumb"></div>
+          </div>
+          <span id="duration-time" class="time-label">1:15</span>
+        </div>
+      </div>
+
+      <!-- Volume -->
+      <div class="dock-right">
+        <div class="volume-container">
+          <button class="vol-btn" id="btn-mute" title="Mute / Unmute">
+            <svg class="icon-vol-high" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+            <svg class="icon-vol-muted" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+          </button>
+          <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.8" title="Volume" aria-label="Volume">
+        </div>
+      </div>
+    </div>
+  </aside>
 
   <!-- HTML5 Audio Element -->
   <audio id="audio-player" preload="metadata"></audio>
